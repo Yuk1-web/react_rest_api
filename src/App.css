@@ -1,0 +1,331 @@
+/* === БАЗОВЫЙ КОНТЕЙНЕР И ТЕМЫ === */
+.app {
+  min-height: 100vh;
+  padding: 48px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Светлая тема */
+.app.light {
+  background: linear-gradient(135deg, #eef0ff 0%, #f8f9ff 100%);
+  color: #18181b;
+  --card-bg: #ffffff;
+  --card-shadow: 0 12px 32px rgba(99, 102, 241, 0.08);
+  --border-color: #e4e4e7;
+  --input-bg: #ffffff;
+  --text-main: #18181b;
+  --text-muted: #71717a;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-text: #ffffff;
+  --item-bg: #f8fafc;
+  --toggle-border: #d4d4d8;
+}
+
+/* Тёмная тема */
+.app.dark {
+  background: linear-gradient(135deg, #161622 0%, #0f0f17 100%);
+  color: #f4f4f5;
+  --card-bg: #1e1e2d;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --border-color: #2e2e42;
+  --input-bg: #181824;
+  --text-main: #f4f4f5;
+  --text-muted: #9ca3af;
+  --accent: #818cf8;
+  --accent-hover: #6366f1;
+  --accent-text: #ffffff;
+  --item-bg: #252536;
+  --toggle-border: #3f3f5a;
+}
+
+/* === КАРТОЧКА === */
+.card {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--card-bg);
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* === ШАПКА И КНОПКА СМЕНЫ ТЕМЫ === */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.top h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.top button {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--toggle-border);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* === ФОРМА ДОБАВЛЕНИЯ ЗАДАЧИ === */
+form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Скрытый label для доступности (className="sr" из AddTaskForm.jsx) */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+form input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input::placeholder {
+  color: var(--text-muted);
+}
+
+form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+form button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+form button:hover {
+  background-color: var(--accent-hover);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
+
+/* === ВКЛАДКИ ФИЛЬТРОВ === */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tabs button:hover {
+  color: var(--text-main);
+  border-color: var(--accent);
+}
+
+.tabs button.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+/* === СЧЁТЧИК === */
+.muted {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* === СПИСОК ЗАДАЧ === */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+li input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+li span {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+li button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+li button:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+/* === ПАНЕЛИ ИНСТРУМЕНТОВ (.toolbar) === */
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar:last-child {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+.toolbar input[type='search'] {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toolbar input[type='search']::placeholder {
+  color: var(--text-muted);
+}
+
+.toolbar input[type='search']:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.toolbar button {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toolbar:last-child button {
+  flex: 1;
+}
+
+.toolbar button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+li.pending {
+  opacity: 0.5;
+}
+.nav { display: flex; gap: 16px; margin: 8px 0 12px; }
+.nav a { color: inherit; text-decoration: none; padding: 4px 0; }
+.nav a.active { font-weight: 700; border-bottom: 2px solid #4a7cff; }
+li a { color: inherit; }
+.back { display: inline-block; margin-top: 12px; }
+
+section h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+section p {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+section button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+section button:hover {
+  background-color: var(--accent-hover);
+}
